@@ -1,0 +1,50 @@
+;; commands
+;; systemctl --user enable kanata.service
+;; systemctl --user status kanata.service
+;; systemctl --user start kanata.service
+;; systemctl --user restart kanata.service
+
+;; global configuration options
+(defcfg
+      process-unmapped-keys no
+      log-layer-changes no
+)
+
+(defvar
+  ;; Note: consider using different time values for your different fingers.
+  ;; For example, your pinkies might be slower to release keys and index fingers faster.
+  tap-time 200
+  hold-time 250
+)
+
+(defsrc
+    esc  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+    tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+    caps a    s    d    f    g    h    j    k    l    ;    '    ret
+    lsft z    x    c    v    b    n    m    ,    .    rsft      /
+    lmet lalt lctl           spc       rmet      rctl
+)
+
+(deflayer base
+    esc   1    2    3    4    5    6    7    8    9    0    -    =    bspc
+    @tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+    @caps a    s    d    f    g    h    j    k    l    ;    '    ret
+    lsft  z    x    c    v    b    n    m    ,    .    @rsft     /
+    lmet  lalt lctl          spc       rmet      rctl
+    
+)
+
+(deflayer vim_and_num
+    _    _    _    _    _    _    _    _    _    _    _    -    _    _
+    _    _    _    _    _    _    _    _    _    _    _    _    _    _
+    @capsword _    _    _    _    _    left down up   rght    _    _    _
+    _    _    _    _    _    _    _    _    _    _    _     _
+    _    _    _              _         _    _
+)
+
+(defalias
+    caps (tap-hold-press $tap-time $hold-time esc lctl)
+    rsft (tap-hold-press $tap-time $hold-time / rsft)
+    tab (tap-hold-press $tap-time $hold-time tab (layer-toggle vim_and_num))
+    capsword (caps-word 1000)
+)
