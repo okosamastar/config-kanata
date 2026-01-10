@@ -22,7 +22,7 @@
     tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
     caps a    s    d    f    g    h    j    k    l    ;    '    ret
     lsft z    x    c    v    b    n    m    ,    .    rsft      /
-    lmet lalt lctl           spc       rmet      rctl
+    lmet lalt lctl           spc       rmet      ralt
 )
 
 (deflayer base
@@ -30,15 +30,23 @@
     @tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
     @caps a    s    d    f    g    h    j    k    l    ;    '    ret
     lsft  z    x    c    v    b    n    m    ,    .    @rsft     /
-    lmet  lalt lctl          spc       rmet      rctl
+    lmet  lalt lctl          spc       rmet      @ralt
     
 )
 
 (deflayer vim_and_num
-    _    _    _    _    _    _    _    _    _    _    _    -    _    _
     _    _    _    _    _    _    _    _    _    _    _    _    _    _
-    @capsword _    _    _    _    _    left down up   rght    _    _    _
-    _    _    _    _    _    _    _    _    _    _    _     _
+    _    _    _    _    _    _    _    _    _    _    _    _    _    _
+    -    _    _    _    _    _    left down up   rght _    _    _
+    _    _    _    _    _    _    _    _    _    _    _    _
+    _    _    _              _         _    _
+)
+
+(deflayer right_alt
+    _    _    _    _    _    _    _    _    _    _    _    _    _    _
+    _    _    _    _    _    _    _    _    _    _    _    _    _    _
+    @capsword _    _    _    _    _    _    _    _    _    _    _    _
+    _    _    _    _    _    _    _    _    _    _    _    _
     _    _    _              _         _    _
 )
 
@@ -46,5 +54,6 @@
     caps (tap-hold-press $tap-time $hold-time esc lctl)
     rsft (tap-hold-press $tap-time $hold-time / rsft)
     tab (tap-hold-press $tap-time $hold-time tab (layer-toggle vim_and_num))
+    ralt (tap-hold-press $tap-time $hold-time ralt (layer-toggle right_alt))
     capsword (caps-word 1000)
 )
